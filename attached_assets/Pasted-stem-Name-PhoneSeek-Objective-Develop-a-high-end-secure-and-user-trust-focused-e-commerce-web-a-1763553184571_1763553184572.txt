@@ -1,0 +1,72 @@
+stem Name: PhoneSeek
+
+Objective: Develop a high-end, secure, and user-trust-focused e-commerce web application using Flask for selling a curated selection of mobile phones (Xiaomi, Samsung, Nothing, Nubia, Oppo). The site must prioritize a clear, fast, and transparent customer journey from browsing to checkout.
+
+1. Core Technology Stack
+Backend: Python/Flask (with SQLAlchemy for ORM).
+
+Database: PostgreSQL or a scalable relational database (for structured data integrity).
+
+Frontend: Modern, responsive design using HTML5, CSS3 (or Tailwind/Bootstrap for speed), and JavaScript/Vue.js/React (if a SPA is preferred, otherwise use Jinja templating).
+
+Security: Implement HTTPS, secure password hashing (e.g., Argon2 or bcrypt), and protect against common web vulnerabilities (XSS, CSRF).
+
+2. Design and User Experience (Trust and Time)
+The primary goal is to build customer trust and respect their time.
+
+Aesthetic: Clean, modern, professional, and visually appealing. Minimalist design to focus attention on the product.
+
+Performance: All pages must load extremely fast (target < 1.5 seconds load time). Implement caching where necessary.
+
+Information Transparency (Trust Builder):
+
+Dedicated "Why Buy From Us" Section/Page: Highlight security, warranty, return policy, and verified customer reviews.
+
+Trust Signals: Clearly display security badges, verified customer testimonials, and an SSL certificate badge on checkout pages.
+
+Pricing Clarity: All prices must be clear, including estimated taxes and shipping before the checkout process begins. No hidden fees.
+
+Simplicity and Speed (Time Saver):
+
+3-Step Checkout: Implement a minimal, clear, and very fast checkout process (e.g., Cart > Shipping/Billing > Payment/Review). Guest checkout must be an option.
+
+Intuitive Navigation: A clear, persistent navigation bar with simple filters (Brand, Model, Price Range, Specs).
+
+3. Key Feature Requirements
+3.1. Product Management and Display
+Product Catalog: Database schema to manage phones from brands: Xiaomi, Samsung, Nothing, Nubia, Oppo.
+
+Comprehensive Specs: Each phone model page must display all technical specifications clearly organized in an expandable format (e.g., Processor, RAM/Storage, Display Tech, Camera Specs, Battery Capacity, 5G support).
+
+High-Quality Media: Support for multiple high-resolution product images and, ideally, a short product video/360-degree view.
+
+Comparison Tool: A feature allowing users to select up to three models and view their specifications side-by-side.
+
+3.2. Shopping Cart and Checkout
+Persistent Cart: Cart contents should be saved for returning users (requires user authentication).
+
+Straightforward Checkout:
+
+Collect only necessary information.
+
+Real-time shipping rate calculation based on location (API integration required, e.g., with a major courier).
+
+Integrate with a reliable payment gateway (e.g., Stripe or PayPal) to handle credit card payments securely.
+
+Order review page must clearly summarize the total cost, including item price, shipping, and tax.
+
+3.3. User Authentication and Profile
+Secure user registration and login.
+
+User Dashboard: Allows users to view order history, track current orders, update shipping addresses, and manage payment methods (stored securely as tokens, not actual card details).
+
+4. Deliverables
+Complete Flask Application: Fully functional, well-structured, and commented Python code.
+
+Database Schema: SQL/ORM definitions for Products, Orders, Users, and Specifications.
+
+Deployment Instructions: Clear guide on how to set up the environment and deploy the application (e.g., using Gunicorn/Nginx).
+
+Admin Interface: A simple, secure admin portal (e.g., using Flask-Admin) for adding/editing/deleting products and viewing orders.
+
+Agent Action: The agent should now proceed to design the Flask application structure, define the SQLAlchemy models, and mock up the key frontend templates for the product view and 3-step checkout.
