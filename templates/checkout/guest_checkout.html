@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Guest Checkout - PhoneSeek{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="alert alert-info">
+        <h4>Please log in to continue</h4>
+        <p>To ensure a secure checkout and track your order, please log in or create an account.</p>
+        <a href="{{ url_for('replit_auth.login') }}" class="btn btn-primary">Login / Sign Up</a>
+    </div>
+</div>
+{% endblock %}

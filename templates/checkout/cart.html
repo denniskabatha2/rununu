@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - PhoneSeek{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Shopping Cart</h2>
+    
+    {% if cart_items %}
+    <div class="row">
+        <div class="col-md-8">
+            {% for item in cart_items %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <img src="{{ item.product.image_url or 'https://via.placeholder.com/100' }}" 
+                                 class="img-fluid" alt="{{ item.product.model }}">
+                        </div>
+                        <div class="col-md-4">
+                            <h5>{{ item.product.model }}</h5>
+                            <p class="text-muted mb-0">{{ item.product.brand }}</p>
+                        </div>
+                        <div class="col-md-2">
+                            <p class="fw-bold mb-0">${{ "%.2f"|format(item.product.price) }}</p>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" class="form-control" value="{{ item.quantity }}" 
+                                   min="1" onchange="updateQuantity({{ item.id }}, this.value)">
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <button class="btn btn-danger btn-sm" onclick="removeItem({{ item.id }})">
+                                <i class="bi bi-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Order Summary</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span>${{ "%.2f"|format(total) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping:</span>
+                        <span>$10.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax (8%):</span>
+                        <span>${{ "%.2f"|format(total * 0.08) }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5">
+                        <span>Total:</span>
+                        <span>${{ "%.2f"|format(total + 10 + (total * 0.08)) }}</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-lg">Proceed to Checkout</a>
+                        <a href="{{ url_for('products') }}" class="btn btn-outline-secondary">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <h4>Your cart is empty</h4>
+        <p>Browse our <a href="{{ url_for('products') }}">product catalog</a> to find great phones.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function updateQuantity(itemId, quantity) {
+    fetch(`/api/cart/update/${itemId}`, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({quantity: parseInt(quantity)})
+    }).then(() => location.reload());
+}
+
+function removeItem(itemId) {
+    if (confirm('Remove this item from cart?')) {
+        fetch(`/api/cart/remove/${itemId}`, {
+            method: 'DELETE'
+        }).then(() => location.reload());
+    }
+}
+</script>
+{% endblock %}

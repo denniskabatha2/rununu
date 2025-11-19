@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - PhoneSeek{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">My Dashboard</h2>
+    
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group">
+                <a href="#orders" class="list-group-item list-group-item-action active" data-bs-toggle="list">
+                    <i class="bi bi-box-seam"></i> My Orders
+                </a>
+                <a href="#addresses" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                    <i class="bi bi-geo-alt"></i> Addresses
+                </a>
+                <a href="#profile" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                    <i class="bi bi-person"></i> Profile
+                </a>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="orders">
+                    <h4 class="mb-3">My Orders</h4>
+                    {% if orders %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td>{{ order.order_number }}</td>
+                                    <td>{{ order.created_at.strftime('%Y-%m-%d') }}</td>
+                                    <td>${{ "%.2f"|format(order.total) }}</td>
+                                    <td><span class="badge bg-info">{{ order.status }}</span></td>
+                                    <td>
+                                        <a href="{{ url_for('order_detail', order_id=order.id) }}" class="btn btn-sm btn-primary">View</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p>No orders yet. <a href="{{ url_for('products') }}">Start shopping</a></p>
+                    {% endif %}
+                </div>
+                
+                <div class="tab-pane fade" id="addresses">
+                    <h4 class="mb-3">Saved Addresses</h4>
+                    {% if addresses %}
+                    <div class="row">
+                        {% for address in addresses %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6>{{ address.address_type|capitalize }} Address
+                                        {% if address.is_default %}<span class="badge bg-success">Default</span>{% endif %}
+                                    </h6>
+                                    <p class="mb-0">
+                                        {{ address.name }}<br>
+                                        {{ address.street }}<br>
+                                        {{ address.city }}, {{ address.state }} {{ address.zip_code }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p>No saved addresses.</p>
+                    {% endif %}
+                </div>
+                
+                <div class="tab-pane fade" id="profile">
+                    <h4 class="mb-3">Profile Information</h4>
+                    <div class="card">
+                        <div class="card-body">
+                            {% if user.profile_image_url %}
+                            <img src="{{ user.profile_image_url }}" alt="Profile" class="rounded-circle mb-3" 
+                                 style="width: 100px; height: 100px; object-fit: cover;">
+                            {% endif %}
+                            <p><strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <p><strong>Member Since:</strong> {{ user.created_at.strftime('%Y-%m-%d') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

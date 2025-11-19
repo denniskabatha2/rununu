@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}All Products - PhoneSeek{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-3">
+            <h5 class="mb-3">Filters</h5>
+            
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6 class="card-title">Brand</h6>
+                    <div class="form-check" data-brand="all">
+                        <input class="form-check-input brand-filter" type="radio" name="brand" value="" id="brandAll" checked>
+                        <label class="form-check-label" for="brandAll">All Brands</label>
+                    </div>
+                    {% for brand in brands %}
+                    <div class="form-check">
+                        <input class="form-check-input brand-filter" type="radio" name="brand" value="{{ brand }}" id="brand{{ brand }}">
+                        <label class="form-check-label" for="brand{{ brand }}">{{ brand }}</label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6 class="card-title">Price Range</h6>
+                    <input type="range" class="form-range" min="0" max="2000" step="100" id="priceRange">
+                    <div class="d-flex justify-content-between">
+                        <small>$0</small>
+                        <small id="priceValue">$2000+</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">Features</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="has5G">
+                        <label class="form-check-label" for="has5G">5G Support</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>All Phones</h2>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-secondary active" id="gridView">
+                        <i class="bi bi-grid-3x3"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="listView">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="productsGrid" class="row">
+                {% for product in products %}
+                <div class="col-md-4 mb-4 product-item">
+                    <div class="card h-100 product-card">
+                        <img src="{{ product.image_url or 'https://via.placeholder.com/300x400?text=' + product.model }}" 
+                             class="card-img-top" alt="{{ product.model }}">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">{{ product.brand }}</span>
+                            <h5 class="card-title">{{ product.model }}</h5>
+                            {% if product.specifications %}
+                            <p class="card-text small text-muted">
+                                {{ product.specifications.ram }} | {{ product.specifications.storage }}
+                                {% if product.specifications.has_5g %}<br><span class="badge bg-info">5G</span>{% endif %}
+                            </p>
+                            {% endif %}
+                            <p class="text-primary fw-bold fs-5">${{ "%.2f"|format(product.price) }}</p>
+                            <div class="d-flex gap-2">
+                                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-primary flex-fill">View</a>
+                                <button class="btn btn-outline-primary add-to-compare" data-product-id="{{ product.id }}">
+                                    <i class="bi bi-plus-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+{% endblock %}

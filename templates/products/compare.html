@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Phones - PhoneSeek{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Compare Phones</h2>
+    
+    {% if products %}
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Feature</th>
+                    {% for product in products %}
+                    <th class="text-center">
+                        <img src="{{ product.image_url or 'https://via.placeholder.com/150x200?text=' + product.model }}" 
+                             class="img-fluid mb-2" style="max-height: 200px;" alt="{{ product.model }}">
+                        <h5>{{ product.model }}</h5>
+                        <p class="text-primary fw-bold">${{ "%.2f"|format(product.price) }}</p>
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Brand</td>
+                    {% for product in products %}<td>{{ product.brand }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td>Price</td>
+                    {% for product in products %}<td class="text-primary fw-bold">${{ "%.2f"|format(product.price) }}</td>{% endfor %}
+                </tr>
+                {% if products[0].specifications %}
+                <tr>
+                    <td>Display</td>
+                    {% for product in products %}<td>{{ product.specifications.screen_size or 'N/A' }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td>Processor</td>
+                    {% for product in products %}<td>{{ product.specifications.processor or 'N/A' }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td>RAM</td>
+                    {% for product in products %}<td>{{ product.specifications.ram or 'N/A' }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td>Storage</td>
+                    {% for product in products %}<td>{{ product.specifications.storage or 'N/A' }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td>Camera</td>
+                    {% for product in products %}<td>{{ product.specifications.rear_camera or 'N/A' }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td>Battery</td>
+                    {% for product in products %}<td>{{ product.specifications.battery_capacity or 'N/A' }}</td>{% endfor %}
+                </tr>
+                <tr>
+                    <td>5G</td>
+                    {% for product in products %}<td>{% if product.specifications.has_5g %}Yes{% else %}No{% endif %}</td>{% endfor %}
+                </tr>
+                {% endif %}
+                <tr>
+                    <td>Action</td>
+                    {% for product in products %}
+                    <td class="text-center">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-primary btn-sm">View Details</a>
+                    </td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <h4>No products selected for comparison</h4>
+        <p>Please select up to 3 products from the <a href="{{ url_for('products') }}">catalog</a> to compare.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

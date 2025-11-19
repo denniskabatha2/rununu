@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.model }} - PhoneSeek{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('products') }}">Products</a></li>
+            <li class="breadcrumb-item active">{{ product.model }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{ product.image_url or 'https://via.placeholder.com/600x800?text=' + product.model }}" 
+                 class="img-fluid rounded" alt="{{ product.model }}">
+        </div>
+        
+        <div class="col-md-6">
+            <span class="badge bg-secondary mb-2">{{ product.brand }}</span>
+            <h1 class="mb-3">{{ product.model }}</h1>
+            <h2 class="text-primary mb-4">${{ "%.2f"|format(product.price) }}</h2>
+            
+            <p class="lead">{{ product.description or 'Premium smartphone with cutting-edge features.' }}</p>
+            
+            <div class="mb-4">
+                {% if product.stock_quantity > 0 %}
+                <span class="badge bg-success">In Stock ({{ product.stock_quantity }} available)</span>
+                {% else %}
+                <span class="badge bg-danger">Out of Stock</span>
+                {% endif %}
+            </div>
+            
+            {% if product.stock_quantity > 0 %}
+            <div class="d-grid gap-2 mb-3">
+                <button class="btn btn-primary btn-lg" onclick="addToCart({{ product.id }})">
+                    <i class="bi bi-cart-plus"></i> Add to Cart
+                </button>
+                <a href="{{ url_for('compare_products', ids=product.id) }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-plus-circle"></i> Add to Compare
+                </a>
+            </div>
+            {% endif %}
+            
+            <div class="card mb-3">
+                <div class="card-header">
+                    <i class="bi bi-shield-check"></i> Trust & Security
+                </div>
+                <div class="card-body">
+                    <p class="card-text small mb-1"><i class="bi bi-check-circle text-success"></i> Secure Payment</p>
+                    <p class="card-text small mb-1"><i class="bi bi-check-circle text-success"></i> Free Shipping</p>
+                    <p class="card-text small mb-0"><i class="bi bi-check-circle text-success"></i> 30-Day Returns</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% if product.specifications %}
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="mb-4">Specifications</h3>
+            <div class="accordion" id="specsAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#display">
+                            Display
+                        </button>
+                    </h2>
+                    <div id="display" class="accordion-collapse collapse show">
+                        <div class="accordion-body">
+                            <table class="table">
+                                <tr><td>Screen Size</td><td>{{ product.specifications.screen_size or 'N/A' }}</td></tr>
+                                <tr><td>Resolution</td><td>{{ product.specifications.screen_resolution or 'N/A' }}</td></tr>
+                                <tr><td>Display Type</td><td>{{ product.specifications.display_type or 'N/A' }}</td></tr>
+                                <tr><td>Refresh Rate</td><td>{{ product.specifications.refresh_rate or 'N/A' }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#performance">
+                            Performance
+                        </button>
+                    </h2>
+                    <div id="performance" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <table class="table">
+                                <tr><td>Processor</td><td>{{ product.specifications.processor or 'N/A' }}</td></tr>
+                                <tr><td>RAM</td><td>{{ product.specifications.ram or 'N/A' }}</td></tr>
+                                <tr><td>Storage</td><td>{{ product.specifications.storage or 'N/A' }}</td></tr>
+                                <tr><td>OS</td><td>{{ product.specifications.operating_system or 'N/A' }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#camera">
+                            Camera
+                        </button>
+                    </h2>
+                    <div id="camera" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <table class="table">
+                                <tr><td>Rear Camera</td><td>{{ product.specifications.rear_camera or 'N/A' }}</td></tr>
+                                <tr><td>Front Camera</td><td>{{ product.specifications.front_camera or 'N/A' }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#battery">
+                            Battery & Connectivity
+                        </button>
+                    </h2>
+                    <div id="battery" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <table class="table">
+                                <tr><td>Battery Capacity</td><td>{{ product.specifications.battery_capacity or 'N/A' }}</td></tr>
+                                <tr><td>Charging Speed</td><td>{{ product.specifications.charging_speed or 'N/A' }}</td></tr>
+                                <tr><td>5G Support</td><td>{% if product.specifications.has_5g %}Yes{% else %}No{% endif %}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function addToCart(productId) {
+    fetch('/api/cart/add', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({product_id: productId, quantity: 1})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            updateCartCount();
+            alert('Product added to cart!');
+        }
+    })
+    .catch(() => {
+        window.location.href = '/auth/login';
+    });
+}
+</script>
+{% endblock %}

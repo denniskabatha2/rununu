@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - PhoneSeek{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Checkout <span class="badge bg-success"><i class="bi bi-shield-check"></i> Secure</span></h2>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-3">
+                <div class="card-header"><strong>1. Shipping Information</strong></div>
+                <div class="card-body">
+                    <form id="checkoutForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone *</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Street Address *</label>
+                            <input type="text" class="form-control" id="street" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">City *</label>
+                                <input type="text" class="form-control" id="city" required>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">State *</label>
+                                <input type="text" class="form-control" id="state" required>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">ZIP Code *</label>
+                                <input type="text" class="form-control" id="zip" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header"><strong>2. Payment Information</strong></div>
+                <div class="card-body">
+                    <div id="payment-element"></div>
+                    <div id="payment-message" class="alert alert-danger mt-3" style="display:none;"></div>
+                    <button id="submit" class="btn btn-primary btn-lg w-100 mt-3">
+                        <i class="bi bi-lock"></i> Complete Order - ${{ "%.2f"|format(total) }}
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header"><strong>Order Summary</strong></div>
+                <div class="card-body">
+                    {% for item in cart_items %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>{{ item.product.model }} x{{ item.quantity }}</span>
+                        <span>${{ "%.2f"|format(item.product.price * item.quantity) }}</span>
+                    </div>
+                    {% endfor %}
+                    <hr>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Subtotal:</span>
+                        <span>${{ "%.2f"|format(subtotal) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Shipping:</span>
+                        <span>${{ "%.2f"|format(shipping) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax:</span>
+                        <span>${{ "%.2f"|format(tax) }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5">
+                        <span>Total:</span>
+                        <span>${{ "%.2f"|format(total) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+const stripe = Stripe('{{ stripe_public_key }}');
+let elements, paymentElement;
+
+async function initialize() {
+    const response = await fetch('/api/create-payment-intent', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({amount: {{ total }}})
+    });
+    
+    const {clientSecret} = await response.json();
+    elements = stripe.elements({clientSecret});
+    paymentElement = elements.create('payment');
+    paymentElement.mount('#payment-element');
+}
+
+document.getElementById('submit').addEventListener('click', async (e) => {
+    e.preventDefault();
+    
+    const {error, paymentIntent} = await stripe.confirmPayment({
+        elements,
+        redirect: 'if_required'
+    });
+    
+    if (error) {
+        document.getElementById('payment-message').textContent = error.message;
+        document.getElementById('payment-message').style.display = 'block';
+    } else if (paymentIntent.status === 'succeeded') {
+        const shippingInfo = {
+            name: document.getElementById('name').value,
+            phone: document.getElementById('phone').value,
+            street: document.getElementById('street').value,
+            city: document.getElementById('city').value,
+            state: document.getElementById('state').value,
+            zip: document.getElementById('zip').value
+        };
+        
+        const orderResponse = await fetch('/api/order/complete', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                payment_intent_id: paymentIntent.id,
+                shipping_info: shippingInfo
+            })
+        });
+        
+        const orderData = await orderResponse.json();
+        if (orderData.success) {
+            window.location.href = `/order/confirmation/${orderData.order_id}`;
+        }
+    }
+});
+
+initialize();
+</script>
+{% endblock %}
