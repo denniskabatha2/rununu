@@ -15,7 +15,7 @@
             <h5 class="card-title">Order Details</h5>
             <hr>
             <p><strong>Order Number:</strong> {{ order.order_number }}</p>
-            <p><strong>Total:</strong> ${{ "%.2f"|format(order.total) }}</p>
+            <p><strong>Total:</strong> KES {{ "{:,.0f}".format(order.total) }}</p>
             <p><strong>Status:</strong> <span class="badge bg-info">{{ order.status }}</span></p>
             
             <h6 class="mt-3">Shipping Address:</h6>

@@ -44,7 +44,7 @@
                     <div class="card-body">
                         <span class="badge bg-secondary mb-2">{{ product.brand }}</span>
                         <h5 class="card-title">{{ product.model }}</h5>
-                        <p class="card-text text-primary fw-bold fs-4">${{ "%.2f"|format(product.price) }}</p>
+                        <p class="card-text text-primary fw-bold fs-4">KES {{ "{:,.0f}".format(product.price) }}</p>
                         <a href="{{ url_for('product_detail', product_id=product.id) }}" 
                            class="btn btn-primary w-100">View Details</a>
                     </div>

@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (priceRange) {
         priceRange.addEventListener('input', function() {
-            document.getElementById('priceValue').textContent = '$' + this.value + '+';
+            const formattedPrice = parseInt(this.value).toLocaleString();
+            document.getElementById('priceValue').textContent = 'KES ' + formattedPrice + '+';
             applyFilters();
         });
     }
@@ -36,12 +37,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function applyFilters() {
     const brand = document.querySelector('.brand-filter:checked')?.value || '';
-    const maxPrice = document.getElementById('priceRange')?.value || 2000;
+    const maxPrice = document.getElementById('priceRange')?.value || 200000;
     const has5G = document.getElementById('has5G')?.checked || false;
     
     let url = '/api/products?';
     if (brand) url += `brand=${brand}&`;
-    if (maxPrice < 2000) url += `max_price=${maxPrice}&`;
+    if (maxPrice < 200000) url += `max_price=${maxPrice}&`;
     if (has5G) url += `5g=true&`;
     
     fetch(url)
@@ -67,7 +68,7 @@ function displayProducts(products) {
                 <div class="card-body">
                     <span class="badge bg-secondary mb-2">${product.brand}</span>
                     <h5 class="card-title">${product.model}</h5>
-                    <p class="text-primary fw-bold fs-5">$${product.price.toFixed(2)}</p>
+                    <p class="text-primary fw-bold fs-5">KES ${Math.round(product.price).toLocaleString()}</p>
                     <div class="d-flex gap-2">
                         <a href="/product/${product.id}" class="btn btn-primary flex-fill">View</a>
                         <button class="btn btn-outline-primary add-to-compare" data-product-id="${product.id}">

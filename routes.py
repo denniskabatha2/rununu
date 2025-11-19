@@ -194,7 +194,7 @@ def checkout():
         return redirect(url_for('cart'))
     
     subtotal = sum(item.product.price * item.quantity for item in cart_items)
-    shipping = 10.00
+    shipping = 500.00
     tax = subtotal * 0.08
     total = subtotal + shipping + tax
     
@@ -223,11 +223,14 @@ def create_payment_intent():
             return jsonify({'error': 'Payment processing not configured. Please contact support.'}), 503
         
         data = request.get_json()
-        amount = int(data.get('amount') * 100)
+        # KES uses cents as smallest unit (100 cents = 1 shilling)
+        # Convert to integer cents for Stripe
+        amount_kes = float(data.get('amount'))
+        amount_cents = int(round(amount_kes * 100))
         
         intent = stripe.PaymentIntent.create(
-            amount=amount,
-            currency='usd',
+            amount=amount_cents,
+            currency='kes',
             metadata={'integration_check': 'accept_a_payment'}
         )
         
@@ -261,7 +264,7 @@ def complete_order():
                 }), 400
         
         subtotal = sum(item.product.price * item.quantity for item in cart_items)
-        shipping = 10.00
+        shipping = 500.00
         tax = subtotal * 0.08
         total = subtotal + shipping + tax
         

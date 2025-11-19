@@ -11,7 +11,7 @@ def seed_database():
             {
                 "brand": "Xiaomi",
                 "model": "Xiaomi 14 Pro",
-                "price": 899.99,
+                "price": 116099.00,
                 "stock_quantity": 50,
                 "description": "Flagship smartphone with Snapdragon 8 Gen 3 processor and Leica camera system.",
                 "image_url": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400",
@@ -35,7 +35,7 @@ def seed_database():
             {
                 "brand": "Samsung",
                 "model": "Galaxy S24 Ultra",
-                "price": 1199.99,
+                "price": 154799.00,
                 "stock_quantity": 35,
                 "description": "Premium flagship with S Pen, 200MP camera, and titanium frame.",
                 "image_url": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400",
@@ -59,7 +59,7 @@ def seed_database():
             {
                 "brand": "Nothing",
                 "model": "Nothing Phone (2)",
-                "price": 599.99,
+                "price": 77399.00,
                 "stock_quantity": 60,
                 "description": "Unique design with Glyph Interface lighting and clean Android experience.",
                 "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400",
@@ -83,7 +83,7 @@ def seed_database():
             {
                 "brand": "Nubia",
                 "model": "RedMagic 9 Pro",
-                "price": 799.99,
+                "price": 103199.00,
                 "stock_quantity": 40,
                 "description": "Gaming powerhouse with active cooling and RGB lighting.",
                 "image_url": "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400",
@@ -107,7 +107,7 @@ def seed_database():
             {
                 "brand": "Oppo",
                 "model": "Find X7 Ultra",
-                "price": 949.99,
+                "price": 122549.00,
                 "stock_quantity": 45,
                 "description": "Photography flagship with Hasselblad quad-camera system.",
                 "image_url": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400",
@@ -131,7 +131,7 @@ def seed_database():
             {
                 "brand": "Xiaomi",
                 "model": "Redmi Note 13 Pro",
-                "price": 349.99,
+                "price": 45149.00,
                 "stock_quantity": 80,
                 "description": "Mid-range value champion with 200MP camera and AMOLED display.",
                 "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400",
@@ -155,7 +155,7 @@ def seed_database():
             {
                 "brand": "Samsung",
                 "model": "Galaxy A54 5G",
-                "price": 449.99,
+                "price": 58049.00,
                 "stock_quantity": 70,
                 "description": "Reliable mid-ranger with excellent camera and long battery life.",
                 "image_url": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400",
@@ -179,7 +179,7 @@ def seed_database():
             {
                 "brand": "Oppo",
                 "model": "Reno 11 5G",
-                "price": 499.99,
+                "price": 64499.00,
                 "stock_quantity": 55,
                 "description": "Sleek design with portrait photography excellence.",
                 "image_url": "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400",

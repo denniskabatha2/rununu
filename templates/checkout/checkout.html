@@ -50,7 +50,7 @@
                     <div id="payment-element"></div>
                     <div id="payment-message" class="alert alert-danger mt-3" style="display:none;"></div>
                     <button id="submit" class="btn btn-primary btn-lg w-100 mt-3">
-                        <i class="bi bi-lock"></i> Complete Order - ${{ "%.2f"|format(total) }}
+                        <i class="bi bi-lock"></i> Complete Order - KES {{ "{:,.0f}".format(total) }}
                     </button>
                 </div>
             </div>
@@ -63,26 +63,26 @@
                     {% for item in cart_items %}
                     <div class="d-flex justify-content-between mb-2">
                         <span>{{ item.product.model }} x{{ item.quantity }}</span>
-                        <span>${{ "%.2f"|format(item.product.price * item.quantity) }}</span>
+                        <span>KES {{ "{:,.0f}".format(item.product.price * item.quantity) }}</span>
                     </div>
                     {% endfor %}
                     <hr>
                     <div class="d-flex justify-content-between mb-1">
                         <span>Subtotal:</span>
-                        <span>${{ "%.2f"|format(subtotal) }}</span>
+                        <span>KES {{ "{:,.0f}".format(subtotal) }}</span>
                     </div>
                     <div class="d-flex justify-content-between mb-1">
                         <span>Shipping:</span>
-                        <span>${{ "%.2f"|format(shipping) }}</span>
+                        <span>KES {{ "{:,.0f}".format(shipping) }}</span>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
                         <span>Tax:</span>
-                        <span>${{ "%.2f"|format(tax) }}</span>
+                        <span>KES {{ "{:,.0f}".format(tax) }}</span>
                     </div>
                     <hr>
                     <div class="d-flex justify-content-between fw-bold fs-5">
                         <span>Total:</span>
-                        <span>${{ "%.2f"|format(total) }}</span>
+                        <span>KES {{ "{:,.0f}".format(total) }}</span>
                     </div>
                 </div>
             </div>

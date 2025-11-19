@@ -27,10 +27,10 @@
             <div class="card mb-3">
                 <div class="card-body">
                     <h6 class="card-title">Price Range</h6>
-                    <input type="range" class="form-range" min="0" max="2000" step="100" id="priceRange">
+                    <input type="range" class="form-range" min="0" max="200000" step="10000" id="priceRange">
                     <div class="d-flex justify-content-between">
-                        <small>$0</small>
-                        <small id="priceValue">$2000+</small>
+                        <small>KES 0</small>
+                        <small id="priceValue">KES 200,000+</small>
                     </div>
                 </div>
             </div>
@@ -74,7 +74,7 @@
                                 {% if product.specifications.has_5g %}<br><span class="badge bg-info">5G</span>{% endif %}
                             </p>
                             {% endif %}
-                            <p class="text-primary fw-bold fs-5">${{ "%.2f"|format(product.price) }}</p>
+                            <p class="text-primary fw-bold fs-5">KES {{ "{:,.0f}".format(product.price) }}</p>
                             <div class="d-flex gap-2">
                                 <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-primary flex-fill">View</a>
                                 <button class="btn btn-outline-primary add-to-compare" data-product-id="{{ product.id }}">

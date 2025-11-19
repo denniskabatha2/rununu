@@ -17,7 +17,7 @@
                         <img src="{{ product.image_url or 'https://via.placeholder.com/150x200?text=' + product.model }}" 
                              class="img-fluid mb-2" style="max-height: 200px;" alt="{{ product.model }}">
                         <h5>{{ product.model }}</h5>
-                        <p class="text-primary fw-bold">${{ "%.2f"|format(product.price) }}</p>
+                        <p class="text-primary fw-bold">KES {{ "{:,.0f}".format(product.price) }}</p>
                     </th>
                     {% endfor %}
                 </tr>
@@ -29,7 +29,7 @@
                 </tr>
                 <tr>
                     <td>Price</td>
-                    {% for product in products %}<td class="text-primary fw-bold">${{ "%.2f"|format(product.price) }}</td>{% endfor %}
+                    {% for product in products %}<td class="text-primary fw-bold">KES {{ "{:,.0f}".format(product.price) }}</td>{% endfor %}
                 </tr>
                 {% if products[0].specifications %}
                 <tr>

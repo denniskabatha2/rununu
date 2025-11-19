@@ -21,7 +21,7 @@
         <div class="col-md-6">
             <span class="badge bg-secondary mb-2">{{ product.brand }}</span>
             <h1 class="mb-3">{{ product.model }}</h1>
-            <h2 class="text-primary mb-4">${{ "%.2f"|format(product.price) }}</h2>
+            <h2 class="text-primary mb-4">KES {{ "{:,.0f}".format(product.price) }}</h2>
             
             <p class="lead">{{ product.description or 'Premium smartphone with cutting-edge features.' }}</p>
             
