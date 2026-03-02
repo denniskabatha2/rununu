@@ -1,4 +1,4 @@
-// PhoneSeek Main JavaScript
+// Rununu Electronics Africa Main JavaScript
 
 // Update cart count on page load
 document.addEventListener('DOMContentLoaded', function() {
@@ -38,8 +38,5 @@ function showToast(message, type = 'success') {
 
 // Format currency
 function formatCurrency(amount) {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD'
-    }).format(amount);
+    return 'KES ' + Math.round(amount).toLocaleString();
 }

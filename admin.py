@@ -24,7 +24,7 @@ class SecureModelView(ModelView):
     
     def inaccessible_callback(self, name, **kwargs):
         if not current_user.is_authenticated:
-            return redirect(url_for('replit_auth.replit_auth'))
+            return redirect(url_for('replit_auth.login'))
         return redirect(url_for('index'))
 
 class SecureAdminIndexView(AdminIndexView):
@@ -33,10 +33,10 @@ class SecureAdminIndexView(AdminIndexView):
     
     def inaccessible_callback(self, name, **kwargs):
         if not current_user.is_authenticated:
-            return redirect(url_for('replit_auth.replit_auth'))
+            return redirect(url_for('replit_auth.login'))
         return redirect(url_for('index'))
 
-admin = Admin(app, name='PhoneSeek Admin', index_view=SecureAdminIndexView())
+admin = Admin(app, name='Rununu Electronics Africa Admin', index_view=SecureAdminIndexView())
 
 admin.add_view(SecureModelView(Product, db.session))
 admin.add_view(SecureModelView(ProductSpecification, db.session))
