@@ -15,6 +15,10 @@ class Base(DeclarativeBase):
 # Initialize Flask app
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET")
+if not app.secret_key:
+    import secrets
+    app.secret_key = secrets.token_hex(32)
+    logging.warning("SESSION_SECRET not set, using generated key for this session")
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 # CSRF Protection
